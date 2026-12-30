@@ -1,10 +1,11 @@
-// Firebase Console → Project settings → General → Your apps → Web app
-// Replace the placeholders with your real Firebase Web App configuration.
+// Firebase Web App configuration for Caps & Herbs.
+// Firebase API keys identify the project; protect data with Firestore Security Rules.
 export const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyCOATCTjZRGc6LmcscEPRlj4QH0gVG2Zkg",
+  authDomain: "caps-and-herbs.firebaseapp.com",
+  projectId: "caps-and-herbs",
+  storageBucket: "caps-and-herbs.firebasestorage.app",
+  messagingSenderId: "579267674762",
+  appId: "1:579267674762:web:7277e5edf571a030d36373",
+  measurementId: "G-SZ2BHNRMYE"
 };
