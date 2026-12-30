@@ -677,6 +677,7 @@
     <!-- ================= JAVASCRIPT LOGIC (WITH SAFE FIREBASE FIRESTORE) ================= -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { firebaseConfig } from "./firebase-config.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
@@ -773,16 +774,14 @@
         // ---------- INITIALIZE FIREBASE ----------
         async function initFirebase() {
             try {
-                const firebaseConfig = (typeof __firebase_config !== 'undefined' && __firebase_config)
-                    ? JSON.parse(__firebase_config)
-                    : fallbackFirebaseConfig;
+                const activeFirebaseConfig = firebaseConfig;
 
-                if (!firebaseConfig || !firebaseConfig.projectId) {
+                if (!activeFirebaseConfig || !activeFirebaseConfig.projectId || activeFirebaseConfig.apiKey === 'YOUR_API_KEY') {
                     setSyncStatus(false, 'Local Fallback');
                     return;
                 }
 
-                const app = initializeApp(firebaseConfig);
+                const app = initializeApp(activeFirebaseConfig);
                 db = getFirestore(app);
                 auth = getAuth(app);
 
