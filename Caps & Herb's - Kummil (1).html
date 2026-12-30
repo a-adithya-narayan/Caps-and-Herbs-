@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caps & Herb's | Fresh Mushrooms & Artisan Wine - Kummil, Kerala</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: {
+                            DEFAULT: '#1B3B2B',
+                            light: '#27523C',
+                            dark: '#12281D'
+                        },
+                        wine: {
+                            DEFAULT: '#6B2737',
+                            light: '#853447',
+                            dark: '#4F1B27'
+                        },
+                        cream: {
+                            DEFAULT: '#FAF7F2',
+                            dark: '#F0EAE0'
+                        },
+                        gold: {
+                            DEFAULT: '#C89D54',
+                            light: '#DAB573',
+                            dark: '#A67E3B'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            background-color: #FAF7F2;
+            color: #1B3B2B;
+        }
+        .glass-nav {
+            background: rgba(250, 247, 242, 0.94);
+            backdrop-filter: blur(10px);
+        }
+        .hero-overlay {
+            background: linear-gradient(135deg, rgba(18, 40, 29, 0.90) 0%, rgba(107, 39, 55, 0.72) 100%);
+        }
+        @keyframes floatY {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: floatY 3.5s ease-in-out infinite;
+        }
+        /* Hide number input spinners */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-wine selection:text-cream overflow-x-hidden">
+
+    <!-- ================= HEADER / NAVIGATION ================= -->
+    <header class="fixed top-0 left-0 right-0 z-40 glass-nav border-b border-forest/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-3 group shrink-0">
+                    <div class="w-10 h-10 rounded-full bg-forest text-gold flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-leaf text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl sm:text-2xl font-bold text-forest tracking-tight block leading-none">Caps & Herb's</span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-wine font-semibold">Kummil, Kerala</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-forest/80">
+                    <a href="#home" class="hover:text-wine transition-colors">Home</a>
+                    <a href="#products" class="hover:text-wine transition-colors">Products</a>
+                    <a href="#how-to-order" class="hover:text-wine transition-colors">How to Order</a>
+                    <a href="#location" class="hover:text-wine transition-colors">Visit & Hours</a>
+                </nav>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Admin Panel Button (Top Nav) -->
+                    <button type="button" onclick="openAdminModal()" aria-label="Open Admin Panel"
+                            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-cream-dark text-forest hover:bg-forest hover:text-cream border border-forest/15 text-xs font-semibold transition-colors">
+                        <i class="fa-solid fa-lock text-gold-dark"></i>
+                        <span class="hidden sm:inline">Admin Panel</span>
+                    </button>
+
+                    <!-- Join WhatsApp Group -->
+                    <a href="https://chat.whatsapp.com/BcMKGLmucFj0R1pDlduH0L?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer"
+                       class="js-group-link hidden lg:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-forest text-cream text-xs font-semibold hover:bg-forest-light transition-colors shadow-sm">
+                        <i class="fa-brands fa-whatsapp text-gold text-sm"></i>
+                        Join Group
+                    </a>
+
+                    <!-- Cart Drawer Trigger -->
+                    <button type="button" onclick="toggleCart(true)" aria-label="Open Basket"
+                            class="relative p-2.5 rounded-full bg-cream-dark text-forest hover:bg-gold/25 transition-colors border border-forest/10">
+                        <i class="fa-solid fa-basket-shopping text-lg"></i>
+                        <span id="cart-badge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-wine text-cream text-[11px] font-bold flex items-center justify-center shadow hidden">0</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button type="button" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-forest hover:bg-forest/5" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-forest/10 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+            <a href="#home" onclick="toggleMobileMenu()" class="block py-2 text-forest font-medium border-b border-forest/5">Home</a>
+            <a href="#products" onclick="toggleMobileMenu()" class="block py-2 text-forest font-medium border-b border-forest/5">Products</a>
+            <a href="#how-to-order" onclick="toggleMobileMenu()" class="block py-2 text-forest font-medium border-b border-forest/5">How to Order</a>
+            <a href="#location" onclick="toggleMobileMenu()" class="block py-2 text-forest font-medium border-b border-forest/5">Visit & Hours</a>
+            <div class="pt-2 flex flex-col gap-2">
+                <a href="https://chat.whatsapp.com/BcMKGLmucFj0R1pDlduH0L?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer"
+                   class="js-group-link flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-forest text-cream font-semibold text-sm">
+                    <i class="fa-brands fa-whatsapp text-gold"></i>
+                    Join WhatsApp Group
+                </a>
+                <button type="button" onclick="toggleMobileMenu(); openAdminModal();"
+                        class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-cream-dark text-forest font-semibold text-sm border border-forest/15">
+                    <i class="fa-solid fa-lock text-gold-dark"></i>
+                    Admin Panel
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section id="home" class="relative pt-20 min-h-[85vh] flex items-center justify-center overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1504544750208-dc0358e63f7f?auto=format&fit=crop&w=1800&q=80"
+             onerror="this.src='https://placehold.co/1800x1000/1B3B2B/FAF7F2?text=Caps+%26+Herb%27s+Kummil'"
+             alt="Fresh organic mushrooms and herbs"
+             class="absolute inset-0 w-full h-full object-cover object-center scale-105">
+        <div class="absolute inset-0 hero-overlay"></div>
+
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center py-20">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cream/10 border border-gold/40 backdrop-blur-sm text-gold text-xs sm:text-sm font-medium tracking-wide mb-6">
+                <i class="fa-solid fa-seedling"></i>
+                <span>Kummil's Finest Local Produce • Online & In-Store</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-cream leading-tight mb-6">
+                Fresh Farm Mushrooms & <br class="hidden sm:block">
+                <span class="text-gold italic">Artisan Homemade Wine</span>
+            </h1>
+
+            <p class="text-cream/90 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-10 font-light">
+                Handpicked, naturally grown mushrooms (കുമിൾ) and authentic small-batch herbal wine (വൈൻ) crafted with care in Kummil, Kerala. Select your quantity and book instantly on WhatsApp.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#products"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-gold text-forest-dark font-bold text-sm sm:text-base hover:bg-gold-light transition-all shadow-lg hover:shadow-xl">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    Browse & Book Now
+                </a>
+                <a href="https://chat.whatsapp.com/BcMKGLmucFj0R1pDlduH0L?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer"
+                   class="js-group-link w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-cream/15 hover:bg-cream/25 text-cream border border-cream/30 backdrop-blur-sm font-semibold text-sm sm:text-base transition-all">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    Join WhatsApp Group
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PRODUCTS SECTION ================= -->
+    <section id="products" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+            <span class="text-wine text-xs font-bold uppercase tracking-[0.25em]">Our Signature Produce</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-3 mb-3">Fresh From Our Farm & Cellar</h2>
+            <p class="text-forest/70 text-sm sm:text-base">Choose the quantity you need directly on each card, add to your basket, and book in one tap via WhatsApp.</p>
+        </div>
+
+        <div id="storefront-products-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 max-w-5xl mx-auto">
+            <!-- Dynamically rendered via JavaScript -->
+        </div>
+    </section>
+
+    <!-- ================= HOW TO ORDER ================= -->
+    <section id="how-to-order" class="py-20 bg-cream-dark/70 border-y border-forest/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-wine text-xs font-bold uppercase tracking-[0.25em]">Easy Booking</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-3">Two Easy Ways to Buy</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <div class="bg-cream p-8 rounded-3xl border border-forest/10 shadow-sm">
+                    <div class="w-14 h-14 rounded-2xl bg-forest text-gold flex items-center justify-center text-2xl mb-5 shadow">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-forest mb-3">Online via WhatsApp</h3>
+                    <p class="text-forest/75 text-sm leading-relaxed mb-4">
+                        Select your preferred quantity on our product cards, add them to your basket, and send your pre-filled order directly to our WhatsApp.
+                    </p>
+                    <ul class="space-y-2 text-sm text-forest/85">
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-gold"></i> Live stock availability updates</li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-gold"></i> Exact quantity & total price sent automatically</li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-gold"></i> Join our WhatsApp Group for daily fresh stock alerts</li>
+                    </ul>
+                </div>
+
+                <div class="bg-cream p-8 rounded-3xl border border-forest/10 shadow-sm">
+                    <div class="w-14 h-14 rounded-2xl bg-wine text-gold flex items-center justify-center text-2xl mb-5 shadow">
+                        <i class="fa-solid fa-shop"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-forest mb-3">Visit Our Shop in Kummil</h3>
+                    <p class="text-forest/75 text-sm leading-relaxed mb-4">
+                        Walk right into our store in Kummil, Kerala during working hours and pick up fresh mushrooms and homemade herbal wine directly.
+                    </p>
+                    <ul class="space-y-2 text-sm text-forest/85">
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-wine"></i> <span class="js-hours-mon-tue">Mon–Tue: 7:00 AM – 5:00 PM</span></li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-wine"></i> <span class="js-hours-wed-sun">Wed–Sun: 9:00 AM – 5:00 PM</span></li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-wine"></i> QWJQ+67Q, Kummil, Kerala 691536</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= WHATSAPP COMMUNITY BANNER ================= -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="relative rounded-3xl bg-forest overflow-hidden shadow-2xl p-8 sm:p-12 text-center md:text-left flex flex-col md:flex-row items-center justify-between gap-8 border border-gold/25">
+            <div class="relative z-10 max-w-xl">
+                <span class="inline-flex items-center gap-2 text-gold text-xs font-bold uppercase tracking-[0.2em] mb-2">
+                    <i class="fa-brands fa-whatsapp text-sm"></i> VIP Community
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cream mb-3">Join the Caps & Herb's WhatsApp Group</h2>
+                <p class="text-cream/80 text-sm sm:text-base leading-relaxed">
+                    Get notified immediately when fresh mushrooms are harvested and new batches of homemade herbal wine are ready.
+                </p>
+            </div>
+            <div class="relative z-10 shrink-0">
+                <a href="https://chat.whatsapp.com/BcMKGLmucFj0R1pDlduH0L?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer"
+                   class="js-group-link inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gold text-forest-dark font-bold text-sm sm:text-base hover:bg-gold-light transition-all shadow-lg">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    Join Group Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= LOCATION, HOURS & CONTACT ================= -->
+    <section id="location" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-stretch">
+            <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-md border border-forest/10 flex flex-col justify-between">
+                <div>
+                    <span class="text-wine text-xs font-bold uppercase tracking-[0.25em]">Visit & Contact</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-2 mb-8">Find Us in Kummil</h2>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-cream-dark text-wine flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-location-dot text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-forest text-sm mb-1">Shop Address</h4>
+                                <p class="text-forest/75 text-sm">QWJQ+67Q, Kummil,<br>Kerala 691536, India</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-cream-dark text-forest flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-phone text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-forest text-sm mb-1">Phone & WhatsApp</h4>
+                                <a href="tel:+918943906913" class="js-phone-link text-wine font-semibold text-base hover:underline">+91 8943906913</a>
+                                <p class="text-xs text-forest/60 mt-0.5">Tap to call directly</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-cream-dark text-gold-dark flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-clock text-lg"></i>
+                            </div>
+                            <div class="w-full">
+                                <h4 class="font-bold text-forest text-sm mb-2">Business Hours</h4>
+                                <div class="space-y-1.5 text-sm text-forest/80 max-w-xs">
+                                    <div class="flex justify-between border-b border-forest/5 pb-1">
+                                        <span>Monday – Tuesday</span>
+                                        <span class="js-hours-mon-tue-val font-medium text-forest">7:00 AM – 5:00 PM</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span>Wednesday – Sunday</span>
+                                        <span class="js-hours-wed-sun-val font-medium text-forest">9:00 AM – 5:00 PM</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-forest/10 flex flex-wrap gap-3">
+                    <a href="https://maps.google.com/?q=QWJQ%2B67Q,+Kummil,+Kerala+691536" target="_blank" rel="noopener noreferrer"
+                       class="flex-1 min-w-[160px] py-3 px-5 rounded-xl bg-forest text-cream font-semibold text-sm text-center hover:bg-forest-light transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-diamond-turn-right"></i> Get Directions
+                    </a>
+                    <a href="https://wa.me/918943906913" target="_blank" rel="noopener noreferrer"
+                       class="js-wa-chat-link flex-1 min-w-[160px] py-3 px-5 rounded-xl bg-green-700 text-white font-semibold text-sm text-center hover:bg-green-800 transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-base"></i> Chat on WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <div class="bg-cream-dark rounded-3xl overflow-hidden shadow-md border border-forest/10 min-h-[340px]">
+                <iframe
+                    title="Caps & Herb's Kummil Location"
+                    src="https://maps.google.com/maps?q=QWJQ%2B67Q,%20Kummil,%20Kerala%20691536&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                    class="w-full h-full min-h-[340px] border-0"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-forest-dark text-cream/80 pt-14 pb-8 px-4 sm:px-6 lg:px-8 border-t border-gold/20">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-cream/10">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-full bg-gold text-forest-dark flex items-center justify-center">
+                            <i class="fa-solid fa-leaf"></i>
+                        </div>
+                        <span class="font-serif text-xl font-bold text-cream">Caps & Herb's</span>
+                    </div>
+                    <p class="text-sm text-cream/70 leading-relaxed max-w-xs">
+                        Fresh farm mushrooms and artisan homemade herbal wine crafted with love in Kummil, Kerala.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-serif text-lg font-semibold text-gold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#home" class="hover:text-gold transition-colors">Home</a></li>
+                        <li><a href="#products" class="hover:text-gold transition-colors">Our Products</a></li>
+                        <li><a href="#how-to-order" class="hover:text-gold transition-colors">How to Order</a></li>
+                        <li><a href="#location" class="hover:text-gold transition-colors">Location & Hours</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-serif text-lg font-semibold text-gold mb-4">Connect With Us</h4>
+                    <p class="text-sm mb-2"><i class="fa-solid fa-phone mr-2 text-gold"></i> <span class="js-phone-text">+91 8943906913</span></p>
+                    <p class="text-sm mb-4"><i class="fa-solid fa-location-dot mr-2 text-gold"></i> QWJQ+67Q, Kummil, Kerala 691536</p>
+                    <a href="https://chat.whatsapp.com/BcMKGLmucFj0R1pDlduH0L?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer"
+                       class="js-group-link inline-flex items-center gap-2 text-xs font-semibold px-4 py-2 rounded-full bg-cream/10 hover:bg-gold hover:text-forest-dark transition-colors">
+                        <i class="fa-brands fa-whatsapp"></i> Join WhatsApp Group
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cream/60">
+                <p>&copy; <span id="year"></span> Caps & Herb's, Kummil. All rights reserved.</p>
+                <button type="button" onclick="openAdminModal()"
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cream/10 hover:bg-gold hover:text-forest-dark text-cream font-semibold transition-colors cursor-pointer">
+                    <i class="fa-solid fa-lock"></i> Admin Panel
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= FLOATING WHATSAPP BUTTON ================= -->
+    <a href="https://wa.me/918943906913" target="_blank" rel="noopener noreferrer" aria-label="Order on WhatsApp"
+       class="js-wa-order-link fixed bottom-6 right-6 z-30 w-14 h-14 rounded-full bg-green-600 hover:bg-green-700 text-white shadow-2xl flex items-center justify-center text-3xl animate-float transition-colors">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- ================= TOAST NOTIFICATION ================= -->
+    <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-[80] bg-forest text-cream px-5 py-3 rounded-full shadow-xl text-sm font-medium flex items-center gap-2.5 opacity-0 pointer-events-none transition-all duration-300 border border-gold/40">
+        <i class="fa-solid fa-circle-check text-gold"></i>
+        <span id="toast-msg">Updated</span>
+    </div>
+
+    <!-- ================= SHOPPING BASKET DRAWER ================= -->
+    <div id="cart-backdrop" onclick="toggleCart(false)" class="fixed inset-0 bg-forest-dark/60 backdrop-blur-sm z-50 hidden"></div>
+
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="flex items-center justify-between px-6 py-5 border-b border-forest/10 bg-white shrink-0">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-basket-shopping text-wine text-xl"></i>
+                <h3 class="font-serif text-xl font-bold text-forest">Your Basket</h3>
+            </div>
+            <button type="button" onclick="toggleCart(false)" class="w-9 h-9 rounded-full hover:bg-forest/5 flex items-center justify-center text-forest" aria-label="Close Basket">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <div id="cart-items" class="flex-grow overflow-y-auto p-6 space-y-4">
+            <!-- Dynamically rendered -->
+        </div>
+
+        <div class="p-6 bg-white border-t border-forest/10 space-y-4 shrink-0">
+            <div class="space-y-1.5">
+                <label for="customer-name" class="block text-xs font-semibold text-forest uppercase tracking-wider">Your Name (Optional)</label>
+                <input type="text" id="customer-name" placeholder="e.g., Rahul / Anju"
+                       class="w-full px-4 py-2.5 rounded-xl border border-forest/20 bg-cream/50 text-sm focus:outline-none focus:ring-2 focus:ring-gold">
+            </div>
+
+            <div class="space-y-1.5">
+                <label for="customer-note" class="block text-xs font-semibold text-forest uppercase tracking-wider">Pickup / Delivery Note (Optional)</label>
+                <input type="text" id="customer-note" placeholder="e.g., Will pick up at 4 PM"
+                       class="w-full px-4 py-2.5 rounded-xl border border-forest/20 bg-cream/50 text-sm focus:outline-none focus:ring-2 focus:ring-gold">
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-forest/10">
+                <span class="text-forest/70 font-medium">Grand Total</span>
+                <span id="cart-total" class="font-serif text-2xl font-bold text-wine">₹0</span>
+            </div>
+
+            <button type="button" onclick="checkoutViaWhatsApp()" id="checkout-btn"
+                    class="w-full py-4 rounded-xl bg-green-700 hover:bg-green-800 text-white font-bold text-sm flex items-center justify-center gap-2.5 shadow-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                Book / Order on WhatsApp
+            </button>
+        </div>
+    </aside>
+
+    <!-- ================= ADMIN LOGIN MODAL ================= -->
+    <div id="admin-login-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-forest-dark/70 backdrop-blur-sm">
+        <div class="bg-cream rounded-3xl shadow-2xl border border-gold/30 w-full max-w-sm p-8 relative">
+            <button type="button" onclick="closeAdminLogin()" class="absolute top-4 right-4 w-8 h-8 rounded-full hover:bg-forest/10 text-forest flex items-center justify-center" aria-label="Close Login">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-forest text-gold flex items-center justify-center mx-auto mb-3 shadow">
+                    <i class="fa-solid fa-shield-halved text-xl"></i>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-forest">Admin Panel Login</h3>
+            </div>
+            <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <div>
+                    <label for="admin-password-input" class="block text-xs font-semibold text-forest uppercase tracking-wider mb-1.5">Password</label>
+                    <input type="password" id="admin-password-input" required placeholder="Enter admin password"
+                           class="w-full px-4 py-3 rounded-xl border border-forest/20 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-gold">
+                </div>
+                <p id="admin-login-error" class="text-xs text-red-600 font-medium hidden">Incorrect password. Please try again.</p>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-forest text-cream font-bold text-sm hover:bg-forest-light transition-colors shadow-md">
+                    Unlock Dashboard
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= ADMIN DASHBOARD MODAL ================= -->
+    <div id="admin-dashboard-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-2 sm:p-6 bg-forest-dark/75 backdrop-blur-sm">
+        <div class="bg-cream rounded-3xl shadow-2xl border border-forest/15 w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
+            <!-- Header -->
+            <div class="bg-forest text-cream px-5 sm:px-6 py-4 flex items-center justify-between border-b border-gold/20 shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-gold text-forest-dark flex items-center justify-center">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h3 class="font-serif text-lg sm:text-xl font-bold leading-none">Caps & Herb's Admin</h3>
+                            <span id="firebase-status-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/30">
+                                <span id="firebase-status-dot" class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span>
+                                <span id="firebase-status-text">Connecting...</span>
+                            </span>
+                        </div>
+                        <span class="text-[11px] text-gold/90">Manage products, live stock & shop settings</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="logoutAdmin()" class="px-3.5 py-1.5 rounded-full bg-wine hover:bg-wine-light text-cream text-xs font-semibold transition-colors flex items-center gap-1.5">
+                        <i class="fa-solid fa-right-from-bracket"></i> Logout
+                    </button>
+                    <button type="button" onclick="closeAdminDashboard()" class="w-9 h-9 rounded-full bg-cream/10 hover:bg-cream/20 text-cream flex items-center justify-center" aria-label="Close Dashboard">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="bg-white px-5 sm:px-6 border-b border-forest/10 flex gap-6 text-sm font-semibold shrink-0 overflow-x-auto">
+                <button type="button" onclick="switchAdminTab('products')" id="tab-btn-products" class="py-3.5 border-b-2 border-wine text-wine whitespace-nowrap">
+                    <i class="fa-solid fa-boxes-stacked mr-1.5"></i> Manage Products
+                </button>
+                <button type="button" onclick="switchAdminTab('add')" id="tab-btn-add" class="py-3.5 border-b-2 border-transparent text-forest/60 hover:text-forest whitespace-nowrap">
+                    <i class="fa-solid fa-circle-plus mr-1.5"></i> Add / Edit Product
+                </button>
+                <button type="button" onclick="switchAdminTab('settings')" id="tab-btn-settings" class="py-3.5 border-b-2 border-transparent text-forest/60 hover:text-forest whitespace-nowrap">
+                    <i class="fa-solid fa-gear mr-1.5"></i> Shop Settings
+                </button>
+            </div>
+
+            <!-- Content Area -->
+            <div class="flex-grow overflow-y-auto p-4 sm:p-8">
+                <!-- TAB 1: PRODUCTS LIST -->
+                <div id="admin-tab-products" class="space-y-4">
+                    <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
+                        <h4 class="font-serif text-xl font-bold text-forest">Current Inventory</h4>
+                        <button type="button" onclick="openAddProductForm()" class="px-4 py-2 rounded-xl bg-forest text-cream text-xs font-semibold hover:bg-forest-light transition-colors">
+                            <i class="fa-solid fa-plus mr-1"></i> New Product
+                        </button>
+                    </div>
+                    <div id="admin-products-list" class="grid grid-cols-1 gap-4">
+                        <!-- Dynamically rendered -->
+                    </div>
+                </div>
+
+                <!-- TAB 2: ADD / EDIT FORM -->
+                <div id="admin-tab-add" class="hidden max-w-2xl mx-auto">
+                    <h4 id="product-form-title" class="font-serif text-xl font-bold text-forest mb-5">Add New Product</h4>
+                    <form id="admin-product-form" onsubmit="saveProductFromForm(event)" class="bg-white p-6 rounded-2xl border border-forest/10 shadow-sm space-y-4">
+                        <input type="hidden" id="prod-id">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="prod-name" class="block text-xs font-semibold text-forest uppercase tracking-wider mb-1">Product Name *</label>
+                                <input type="text" id="prod-name" required placeholder="e.g., Fresh Mushrooms"
+                                       class="w-full px-3.5 py-2.5 rounded-xl border border-forest/20 text-sm focus:outline-none focus:ring-2 focus:ring-gold">
+    <!-- ================= JAVASCRIPT LOGIC (WITH FIREBASE FIRESTORE) ================= -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ---------- FIREBASE CONFIGURATION ----------
+        // Uses environment-provided __firebase_config if available; replace the fallback object with your own Firebase project config when deploying externally.
+        const fallbackFirebaseConfig = {
+            apiKey: "",
+            authDomain: "",
+            projectId: "",
+            storageBucket: "",
+            messagingSenderId: "",
+            appId: ""
+        };
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'caps-herbs-kummil';
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let firebaseConnected = false;
+
+        // ---------- STORAGE KEYS & DEFAULTS ----------
+        const STORAGE_KEYS = {
+            ADMIN_SESSION: 'caps_herbs_admin_session_v3'
+        };
+
+        const DEFAULT_PRODUCTS = [
+            {
+                id: 'mushrooms',
+                name: 'Fresh Mushrooms (കുമിൾ)',
+                unit: '200g Packet',
+                price: 100,
+                stock: 20,
+                inStock: true,
+                category: 'Mushroom',
+                description: 'Locally grown in Kummil, harvested fresh every morning. Tender, chemical-free, and rich in flavor—perfect for traditional Kerala thoran, roast, curry, and stir-fries.',
+                image: 'https://images.unsplash.com/photo-1552825897-bb5efa86eab1?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                id: 'wine',
+                name: 'Homemade Herbal Wine (വൈൻ)',
+                unit: '750ml Bottle',
+                price: 580,
+                stock: 10,
+                inStock: true,
+                category: 'Wine',
+                description: 'Authentic homemade brewing crafted in small batches for rich aroma and smooth taste. Carefully fermented with natural ingredients—ideal for celebrations and gatherings.',
+                image: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=900&q=80'
+            }
+        ];
+
+        const DEFAULT_SETTINGS = {
+            waNumber: '918943906913',
+            groupLink: 'https://chat.whatsapp.com/BcMKGLmucFj0R1pDlduH0L?s=cl&p=a&iam=2',
+            hoursMonTue: '7:00 AM – 5:00 PM',
+            hoursWedSun: '9:00 AM – 5:00 PM',
+            adminPass: 'sree@89'
+        };
+
+        // ---------- STATE ----------
+        let productsList = DEFAULT_PRODUCTS.map(function (p) { return Object.assign({}, p); });
+        let shopSettings = Object.assign({}, DEFAULT_SETTINGS);
+        let cart = {}; // { productId: qty }
+        let cardQtySelection = {}; // { productId: selectedQty }
+        let uploadedImageDataUrl = '';
+        let pendingDeleteId = null;
+
+        // ---------- FIREBASE STATUS INDICATOR ----------
+        function setSyncStatus(isLive, label) {
+            firebaseConnected = isLive;
+            const badge = document.getElementById('firebase-status-badge');
+            const dot = document.getElementById('firebase-status-dot');
+            const text = document.getElementById('firebase-status-text');
+            if (!badge || !dot || !text) return;
+
+            text.textContent = label || (isLive ? 'Live Sync' : 'Local Fallback');
+            if (isLive) {
+                badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-green-500/20 text-green-200 border border-green-400/30';
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-green-300';
+            } else {
+                badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/30';
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-300';
+            }
+        }
+
+        // ---------- FIRESTORE COLLECTION / DOC REFS (RULE 1: Strict Paths) ----------
+        function getProductsColRef() {
+            return collection(db, 'artifacts', appId, 'public', 'data', 'products');
+        }
+        function getProductDocRef(productId) {
+            return doc(db, 'artifacts', appId, 'public', 'data', 'products', productId);
+        }
+        function getSettingsDocRef() {
+            return doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'shop');
+        }
+
+        // ---------- INITIALIZE FIREBASE ----------
+        async function initFirebase() {
+            try {
+                const firebaseConfig = (typeof __firebase_config !== 'undefined' && __firebase_config)
+                    ? JSON.parse(__firebase_config)
+                    : fallbackFirebaseConfig;
+
+                if (!firebaseConfig || !firebaseConfig.projectId) {
+                    setSyncStatus(false, 'Local Fallback');
+                    return;
+                }
+
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                // RULE 3: Authenticate FIRST before any Firestore operations
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+
+                if (!currentUser) {
+                    setSyncStatus(false, 'Local Fallback');
+                    return;
+                }
+
+                // Real-time listener for products
+                onSnapshot(getProductsColRef(), async function (snapshot) {
+                    setSyncStatus(true, 'Live Sync');
+                    if (snapshot.empty) {
+                        // Seed default products once if collection is empty
+                        try {
+                            for (const p of DEFAULT_PRODUCTS) {
+                                await setDoc(getProductDocRef(p.id), p);
+                            }
+                        } catch (seedErr) {
+                            console.error('Error seeding products:', seedErr);
+                        }
+                        return;
+                    }
+                    const nextList = [];
+                    snapshot.forEach(function (docSnap) {
+                        const p = docSnap.data() || {};
+                        const qty = typeof p.stock === 'number' ? Math.max(0, p.stock) : 0;
+                        nextList.push({
+                            id: String(p.id || docSnap.id),
+                            name: String(p.name || 'Unnamed Product'),
+                            unit: String(p.unit || ''),
+                            price: Number(p.price) || 0,
+                            stock: qty,
+                            inStock: qty > 0,
+                            category: String(p.category || 'Other'),
+                            description: String(p.description || ''),
+                            image: String(p.image || '')
+                        });
+                    });
+                    productsList = nextList;
+                    syncCartWithStock();
+                    renderStorefrontProducts();
+                    renderAdminProducts();
+                    renderCart();
+                }, function (err) {
+                    console.error('Firestore products listener error:', err);
+                    setSyncStatus(false, 'Local Fallback');
+                });
+
+                // Real-time listener for shop settings
+                onSnapshot(getSettingsDocRef(), async function (docSnap) {
+                    if (!docSnap.exists()) {
+                        try {
+                            await setDoc(getSettingsDocRef(), DEFAULT_SETTINGS);
+                        } catch (seedErr) {
+                            console.error('Error seeding settings:', seedErr);
+                        }
+                        return;
+                    }
+                    shopSettings = Object.assign({}, DEFAULT_SETTINGS, docSnap.data());
+                    applySettingsToStorefront();
+                    renderStorefrontProducts();
+                }, function (err) {
+                    console.error('Firestore settings listener error:', err);
+                });
+
+            } catch (err) {
+                console.error('Firebase initialization failed, using local fallback:', err);
+                setSyncStatus(false, 'Local Fallback');
+            }
+        }
+
+        // ---------- FIRESTORE WRITE HELPERS ----------
+        async function persistProduct(productData) {
+            if (firebaseConnected && db && currentUser) {
+                try {
+                    await setDoc(getProductDocRef(productData.id), productData);
+                    return true;
+                } catch (err) {
+                    console.error('Firestore save product error:', err);
+                    showToast('Cloud sync failed; updated locally');
+                }
+            }
+            return false;
+        }
+
+        async function removeProductFromFirestore(productId) {
+            if (firebaseConnected && db && currentUser) {
+                try {
+                    await deleteDoc(getProductDocRef(productId));
+                    return true;
+                } catch (err) {
+                    console.error('Firestore delete product error:', err);
+                    showToast('Cloud delete failed; removed locally');
+                }
+            }
+            return false;
+        }
+
+        async function persistSettings(settingsData) {
+            if (firebaseConnected && db && currentUser) {
+                try {
+                    await setDoc(getSettingsDocRef(), settingsData);
+                    return true;
+                } catch (err) {
+                    console.error('Firestore save settings error:', err);
+                    showToast('Cloud sync failed; saved locally');
+                }
+            }
+            return false;
+        }
+
+        // ---------- HELPER FUNCTIONS ----------
+        function getAdminPassword() {
+            return shopSettings.adminPass || 'sree@89';
+        }
+
+        function getProductById(id) {
+            return productsList.find(function (p) { return p.id === id; });
+        }
+
+        function sanitizeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-msg');
+            if (!toast || !msgEl) return;
+            msgEl.textContent = message;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(function () {
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 2400);
+        }
+
+        function syncCartWithStock() {
+            Object.keys(cart).forEach(function (id) {
+                const prod = getProductById(id);
+                if (!prod || prod.stock <= 0) {
+                    delete cart[id];
+                } else if (cart[id] > prod.stock) {
+                    cart[id] = prod.stock;
+                }
+            });
+            updateCartBadge();
+        }
+
+        // ---------- SETTINGS APPLICATION ----------
+        function applySettingsToStorefront() {
+            const digits = String(shopSettings.waNumber || '918943906913').replace(/\D/g, '');
+            const displayPhone = (digits.startsWith('91') && digits.length === 12)
+                ? '+91 ' + digits.slice(2)
+                : '+' + digits;
+
+            document.querySelectorAll('.js-group-link').forEach(function (el) {
+                el.href = shopSettings.groupLink;
+            });
+            document.querySelectorAll('.js-wa-order-link').forEach(function (el) {
+                el.href = 'https://wa.me/' + digits + '?text=' + encodeURIComponent("Hello Caps & Herb's! I would like to place an order.");
+            });
+            document.querySelectorAll('.js-wa-chat-link').forEach(function (el) {
+                el.href = 'https://wa.me/' + digits;
+            });
+            document.querySelectorAll('.js-phone-link').forEach(function (el) {
+                el.href = 'tel:+' + digits;
+                el.textContent = displayPhone;
+            });
+            document.querySelectorAll('.js-phone-text').forEach(function (el) {
+                el.textContent = displayPhone;
+            });
+            document.querySelectorAll('.js-hours-mon-tue').forEach(function (el) {
+                el.textContent = 'Mon–Tue: ' + shopSettings.hoursMonTue;
+            });
+            document.querySelectorAll('.js-hours-wed-sun').forEach(function (el) {
+                el.textContent = 'Wed–Sun: ' + shopSettings.hoursWedSun;
+            });
+            document.querySelectorAll('.js-hours-mon-tue-val').forEach(function (el) {
+                el.textContent = shopSettings.hoursMonTue;
+            });
+            document.querySelectorAll('.js-hours-wed-sun-val').forEach(function (el) {
+                el.textContent = shopSettings.hoursWedSun;
+            });
+        }
+
+        // ---------- NAVIGATION ----------
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu) menu.classList.toggle('hidden');
+        }
+
+        // ---------- STOREFRONT RENDER & ON-CARD QUANTITY ----------
+        function getSelectedCardQty(productId) {
+            const prod = getProductById(productId);
+            if (!prod || prod.stock <= 0) return 0;
+            let q = cardQtySelection[productId];
+            if (!q || q < 1) q = 1;
+            if (q > prod.stock) q = prod.stock;
+            cardQtySelection[productId] = q;
+            return q;
+        }
+
+        function changeCardQty(productId, delta) {
+            const prod = getProductById(productId);
+            if (!prod || prod.stock <= 0) return;
+            const current = getSelectedCardQty(productId);
+            let next = current + delta;
+            if (next < 1) next = 1;
+            if (next > prod.stock) {
+                next = prod.stock;
+                showToast('Only ' + prod.stock + ' available in stock');
+            }
+            cardQtySelection[productId] = next;
+            const input = document.getElementById('card-qty-' + productId);
+            if (input) input.value = next;
+        }
+
+        function setCardQtyDirect(productId, value) {
+            const prod = getProductById(productId);
+            if (!prod || prod.stock <= 0) return;
+            let parsed = parseInt(value, 10);
+            if (isNaN(parsed) || parsed < 1) parsed = 1;
+            if (parsed > prod.stock) {
+                parsed = prod.stock;
+                showToast('Only ' + prod.stock + ' available in stock');
+            }
+            cardQtySelection[productId] = parsed;
+            const input = document.getElementById('card-qty-' + productId);
+            if (input) input.value = parsed;
+        }
+
+        function renderStorefrontProducts() {
+            const grid = document.getElementById('storefront-products-grid');
+            if (!grid) return;
+
+            if (productsList.length === 0) {
+                grid.innerHTML = '<div class="col-span-full text-center py-12 text-forest/60">No products available right now. Check back soon!</div>';
+                return;
+            }
+
+            grid.innerHTML = productsList.map(function (p) {
+                const isWine = p.category === 'Wine';
+                const qtyAvailable = p.stock;
+                const available = qtyAvailable > 0;
+                const selectedQty = available ? getSelectedCardQty(p.id) : 0;
+                const badgeClass = isWine ? 'bg-wine text-cream' : 'bg-forest text-cream';
+                const btnClass = isWine ? 'bg-wine hover:bg-wine-light text-cream' : 'bg-forest hover:bg-forest-light text-cream';
+                const fallbackImg = 'https://placehold.co/600x450/' + (isWine ? '6B2737' : '1B3B2B') + '/FAF7F2?text=' + encodeURIComponent(p.name);
+                const safeImg = p.image ? sanitizeHtml(p.image) : fallbackImg;
+                const safeName = sanitizeHtml(p.name);
+                const safeUnit = sanitizeHtml(p.unit);
+                const safeCat = sanitizeHtml(p.category);
+                const safeDesc = sanitizeHtml(p.description);
+                const safeId = sanitizeHtml(p.id);
+
+                let stockBadgeHtml = '';
+                if (!available) {
+                    stockBadgeHtml = '<span class="absolute top-4 right-4 px-3.5 py-1 rounded-full bg-red-600 text-white text-xs font-bold uppercase tracking-wider shadow-lg">Sold Out</span>';
+                } else if (qtyAvailable <= 5) {
+                    stockBadgeHtml = '<span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-amber-400 text-forest-dark text-xs font-bold shadow-md">Only ' + qtyAvailable + ' left!</span>';
+                } else {
+                    stockBadgeHtml = '<span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-cream/95 text-forest text-xs font-semibold shadow-md border border-forest/15">' + qtyAvailable + ' available</span>';
+                }
+
+                return (
+                    '<div class="group bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-forest/10 flex flex-col ' + (!available ? 'opacity-90' : '') + '">' +
+                        '<div class="relative h-72 sm:h-80 overflow-hidden bg-cream-dark">' +
+                            '<img src="' + safeImg + '" onerror="this.src=\'' + fallbackImg + '\'" alt="' + safeName + '" class="w-full h-full object-cover ' + (available ? 'group-hover:scale-105' : 'grayscale-[45%]') + ' transition-transform duration-500">' +
+                            '<span class="absolute top-4 left-4 px-3 py-1 rounded-full ' + badgeClass + ' text-xs font-semibold shadow">' + safeCat + '</span>' +
+                            stockBadgeHtml +
+                            '<span class="absolute bottom-4 right-4 px-4 py-1.5 rounded-full bg-cream/95 ' + (isWine ? 'text-wine border-wine/15' : 'text-forest border-forest/10') + ' font-bold text-lg shadow-md border">' +
+                                '₹' + p.price + ' <span class="text-xs font-normal text-forest/70">/ ' + safeUnit + '</span>' +
+                            '</span>' +
+                        '</div>' +
+
+                        '<div class="p-6 sm:p-8 flex flex-col flex-grow">' +
+                            '<h3 class="font-serif text-2xl font-bold text-forest mb-1">' + safeName + '</h3>' +
+                            '<p class="text-wine font-medium text-sm mb-3">' + safeCat + ' • ' + safeUnit + '</p>' +
+                            '<p class="text-forest/75 text-sm leading-relaxed mb-6 flex-grow">' + safeDesc + '</p>' +
+
+                            '<div class="space-y-3 mt-auto">' +
+                                '<div class="flex items-center justify-between bg-cream rounded-xl p-2 border border-forest/10">' +
+                                    '<span class="text-xs font-semibold text-forest uppercase tracking-wider pl-2">Quantity</span>' +
+                                    '<div class="flex items-center gap-2">' +
+                                        '<button type="button" onclick="changeCardQty(\'' + safeId + '\', -1)" ' + (!available ? 'disabled' : '') +
+                                            ' class="w-9 h-9 rounded-lg bg-white text-forest border border-forest/15 hover:bg-forest hover:text-cream disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center font-bold transition-colors">' +
+                                            '<i class="fa-solid fa-minus text-xs"></i>' +
+                                        '</button>' +
+                                        '<input type="number" id="card-qty-' + safeId + '" value="' + selectedQty + '" min="' + (available ? 1 : 0) + '" max="' + qtyAvailable + '" ' + (!available ? 'disabled' : '') +
+                                            ' onchange="setCardQtyDirect(\'' + safeId + '\', this.value)"' +
+                                            ' class="w-12 text-center font-bold text-base text-forest bg-transparent focus:outline-none disabled:opacity-50">' +
+                                        '<button type="button" onclick="changeCardQty(\'' + safeId + '\', 1)" ' + (!available ? 'disabled' : '') +
+                                            ' class="w-9 h-9 rounded-lg bg-white text-forest border border-forest/15 hover:bg-forest hover:text-cream disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center font-bold transition-colors">' +
+                                            '<i class="fa-solid fa-plus text-xs"></i>' +
+                                        '</button>' +
+                                    '</div>' +
+                                '</div>' +
+
+                                '<button type="button" onclick="addToBasket(\'' + safeId + '\')" ' + (!available ? 'disabled' : '') +
+                                    ' class="w-full py-3.5 px-4 rounded-xl font-bold text-sm transition-colors flex items-center justify-center gap-2 shadow-sm ' + (available ? btnClass : 'bg-gray-300 text-gray-500 cursor-not-allowed') + '">' +
+                                    '<i class="fa-solid ' + (available ? 'fa-basket-shopping' : 'fa-ban') + '"></i>' +
+                                    (available ? 'Add to Basket' : 'Sold Out') +
+                                '</button>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>'
+                );
+            }).join('');
+        }
+
+        // ---------- SHOPPING BASKET / CART ----------
+        function toggleCart(open) {
+            const drawer = document.getElementById('cart-drawer');
+            const backdrop = document.getElementById('cart-backdrop');
+            if (!drawer || !backdrop) return;
+            if (open) {
+                backdrop.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+                renderCart();
+            } else {
+                backdrop.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        function addToBasket(productId) {
+            const prod = getProductById(productId);
+            if (!prod || prod.stock <= 0) {
+                showToast('Sorry, this item is Sold Out');
+                return;
+            }
+            const qtyToAdd = getSelectedCardQty(productId);
+            const alreadyInCart = cart[productId] || 0;
+            const totalAfterAdd = alreadyInCart + qtyToAdd;
+
+            if (totalAfterAdd > prod.stock) {
+                const remaining = prod.stock - alreadyInCart;
+                if (remaining <= 0) {
+                    showToast('Maximum stock (' + prod.stock + ') already in basket');
+                } else {
+                    cart[productId] = prod.stock;
+                    updateCartBadge();
+                    renderCart();
+                    showToast('Only ' + prod.stock + ' available — basket updated');
+                }
+                return;
+            }
+
+            cart[productId] = totalAfterAdd;
+            cardQtySelection[productId] = 1;
+            const input = document.getElementById('card-qty-' + productId);
+            if (input) input.value = 1;
+
+            updateCartBadge();
+            renderCart();
+            showToast(qtyToAdd + ' x ' + prod.name + ' added to basket!');
+        }
+
+        function updateCartQty(productId, delta) {
+            const prod = getProductById(productId);
+            if (!prod || !cart[productId]) return;
+            const nextQty = cart[productId] + delta;
+            if (nextQty > prod.stock) {
+                showToast('Only ' + prod.stock + ' available in stock');
+                return;
+            }
+            if (nextQty <= 0) {
+                delete cart[productId];
+            } else {
+                cart[productId] = nextQty;
+            }
+            updateCartBadge();
+            renderCart();
+        }
+
+        function updateCartBadge() {
+            const badge = document.getElementById('cart-badge');
+            if (!badge) return;
+            const count = Object.values(cart).reduce(function (sum, q) { return sum + q; }, 0);
+            badge.textContent = count;
+            if (count > 0) badge.classList.remove('hidden');
+            else badge.classList.add('hidden');
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+            const checkoutBtn = document.getElementById('checkout-btn');
+            if (!container || !totalEl || !checkoutBtn) return;
+
+            const ids = Object.keys(cart).filter(function (id) { return getProductById(id); });
+            if (ids.length === 0) {
+                container.innerHTML =
+                    '<div class="h-full flex flex-col items-center justify-center text-center py-12 text-forest/60">' +
+                        '<i class="fa-solid fa-basket-shopping text-4xl mb-4 text-forest/25"></i>' +
+                        '<p class="font-semibold text-forest mb-1">Your basket is empty</p>' +
+                        '<p class="text-xs">Select a quantity and add products to book.</p>' +
+                    '</div>';
+                totalEl.textContent = '₹0';
+                checkoutBtn.disabled = true;
+                return;
+            }
+
+            let grandTotal = 0;
+            container.innerHTML = ids.map(function (id) {
+                const p = getProductById(id);
+                const qty = cart[id];
+                const subtotal = p.price * qty;
+                grandTotal += subtotal;
+                const safeId = sanitizeHtml(p.id);
+                return (
+                    '<div class="bg-white p-4 rounded-2xl border border-forest/10 flex items-center justify-between gap-4 shadow-sm">' +
+                        '<div class="min-w-0">' +
+                            '<h4 class="font-semibold text-forest text-sm truncate">' + sanitizeHtml(p.name) + '</h4>' +
+                            '<p class="text-xs text-forest/60">' + sanitizeHtml(p.unit) + ' • ₹' + p.price + ' each</p>' +
+                            '<p class="text-sm font-bold text-wine mt-1">Subtotal: ₹' + subtotal + '</p>' +
+                        '</div>' +
+                        '<div class="flex items-center gap-1.5 shrink-0 bg-cream-dark rounded-xl p-1 border border-forest/10">' +
+                            '<button type="button" onclick="updateCartQty(\'' + safeId + '\', -1)" class="w-7 h-7 rounded-lg bg-white text-forest hover:bg-forest hover:text-cream transition-colors flex items-center justify-center text-xs shadow-sm">' +
+                                '<i class="fa-solid fa-minus"></i>' +
+                            '</button>' +
+                            '<span class="w-6 text-center font-bold text-sm text-forest">' + qty + '</span>' +
+                            '<button type="button" onclick="updateCartQty(\'' + safeId + '\', 1)" class="w-7 h-7 rounded-lg bg-white text-forest hover:bg-forest hover:text-cream transition-colors flex items-center justify-center text-xs shadow-sm">' +
+                                '<i class="fa-solid fa-plus"></i>' +
+                            '</button>' +
+                        '</div>' +
+                    '</div>'
+                );
+            }).join('');
+
+            totalEl.textContent = '₹' + grandTotal;
+            checkoutBtn.disabled = false;
+        }
+
+        function checkoutViaWhatsApp() {
+            const ids = Object.keys(cart).filter(function (id) { return getProductById(id); });
+            if (ids.length === 0) return;
+
+            const name = document.getElementById('customer-name').value.trim();
+            const note = document.getElementById('customer-note').value.trim();
+
+            let message = "Hello Caps & Herb's! I would like to book/order:\n\n";
+            let grandTotal = 0;
+
+            ids.forEach(function (id) {
+                const p = getProductById(id);
+                const qty = cart[id];
+                const subtotal = p.price * qty;
+                grandTotal += subtotal;
+                message += '• ' + p.name + ' (' + p.unit + ')\n  Qty: ' + qty + ' x ₹' + p.price + ' = ₹' + subtotal + '\n';
+            });
+
+            message += '\n*Grand Total: ₹' + grandTotal + '*\n';
+            if (name) message += 'Customer Name: ' + name + '\n';
+            if (note) message += 'Note: ' + note + '\n';
+
+            const digits = String(shopSettings.waNumber || '918943906913').replace(/\D/g, '');
+            const url = 'https://wa.me/' + digits + '?text=' + encodeURIComponent(message);
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        // ---------- ADMIN PANEL ----------
+        function openAdminModal() {
+            if (sessionStorage.getItem(STORAGE_KEYS.ADMIN_SESSION) === 'true') {
+                openAdminDashboard();
+            } else {
+                const modal = document.getElementById('admin-login-modal');
+                document.getElementById('admin-password-input').value = '';
+                document.getElementById('admin-login-error').classList.add('hidden');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeAdminLogin() {
+            const modal = document.getElementById('admin-login-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const input = document.getElementById('admin-password-input').value;
+            if (input === getAdminPassword()) {
+                sessionStorage.setItem(STORAGE_KEYS.ADMIN_SESSION, 'true');
+                closeAdminLogin();
+                openAdminDashboard();
+            } else {
+                document.getElementById('admin-login-error').classList.remove('hidden');
+            }
+        }
+
+        function openAdminDashboard() {
+            renderAdminProducts();
+            populateSettingsForm();
+            switchAdminTab('products');
+            const modal = document.getElementById('admin-dashboard-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAdminDashboard() {
+            const modal = document.getElementById('admin-dashboard-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function logoutAdmin() {
+            sessionStorage.removeItem(STORAGE_KEYS.ADMIN_SESSION);
+            closeAdminDashboard();
+            showToast('Logged out of Admin Panel');
+        }
+
+        function switchAdminTab(tab) {
+            ['products', 'add', 'settings'].forEach(function (t) {
+                const panel = document.getElementById('admin-tab-' + t);
+                const btn = document.getElementById('tab-btn-' + t);
+                if (panel) panel.classList.toggle('hidden', t !== tab);
+                if (btn) {
+                    if (t === tab) {
+                        btn.classList.add('border-wine', 'text-wine');
+                        btn.classList.remove('border-transparent', 'text-forest/60');
+                    } else {
+                        btn.classList.remove('border-wine', 'text-wine');
+                        btn.classList.add('border-transparent', 'text-forest/60');
+                    }
+                }
+            });
+        }
+
+        function renderAdminProducts() {
+            const container = document.getElementById('admin-products-list');
+            if (!container) return;
+
+            if (productsList.length === 0) {
+                container.innerHTML = '<div class="bg-white p-8 rounded-2xl text-center text-forest/60 border border-forest/10">No products yet. Click "New Product" to add one.</div>';
+                return;
+            }
+
+            container.innerHTML = productsList.map(function (p) {
+                const available = p.stock > 0;
+                const safeId = sanitizeHtml(p.id);
+                const safeImg = sanitizeHtml(p.image || 'https://placehold.co/120x120/1B3B2B/FAF7F2?text=Item');
+                return (
+                    '<div class="bg-white p-4 rounded-2xl border border-forest/10 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">' +
+                        '<div class="flex items-center gap-4 min-w-0">' +
+                            '<img src="' + safeImg + '" alt="' + sanitizeHtml(p.name) + '" class="w-16 h-16 rounded-xl object-cover shrink-0 border border-forest/10">' +
+                            '<div class="min-w-0">' +
+                                '<div class="flex items-center gap-2 flex-wrap">' +
+                                    '<h5 class="font-bold text-forest text-sm sm:text-base truncate">' + sanitizeHtml(p.name) + '</h5>' +
+                                    '<span class="text-[10px] px-2 py-0.5 rounded-full font-bold uppercase ' + (available ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-700') + '">' +
+                                        (available ? ('In Stock • ' + p.stock) : 'Sold Out') +
+                                    '</span>' +
+                                '</div>' +
+                                '<p class="text-xs text-forest/65 mt-0.5">' + sanitizeHtml(p.category) + ' • ' + sanitizeHtml(p.unit) + ' • <span class="font-bold text-wine">₹' + p.price + '</span></p>' +
+                            '</div>' +
+                        '</div>' +
+
+                        '<div class="flex items-center gap-2 flex-wrap shrink-0">' +
+                            '<div class="flex items-center gap-1 bg-cream-dark rounded-lg p-1 border border-forest/10">' +
+                                '<button type="button" onclick="adjustProductStock(\'' + safeId + '\', -1)" title="Decrease stock" class="w-8 h-8 rounded bg-white text-forest hover:bg-red-600 hover:text-white transition-colors flex items-center justify-center text-xs shadow-sm">' +
+                                    '<i class="fa-solid fa-minus"></i>' +
+                                '</button>' +
+                                '<span class="min-w-[2.4rem] text-center font-bold text-sm text-forest">' + p.stock + '</span>' +
+                                '<button type="button" onclick="adjustProductStock(\'' + safeId + '\', 1)" title="Increase stock" class="w-8 h-8 rounded bg-white text-forest hover:bg-green-700 hover:text-white transition-colors flex items-center justify-center text-xs shadow-sm">' +
+                                    '<i class="fa-solid fa-plus"></i>' +
+                                '</button>' +
+                            '</div>' +
+
+                            '<button type="button" onclick="toggleSoldOut(\'' + safeId + '\')" class="px-3 py-2 rounded-lg text-xs font-semibold border transition-colors ' + (available ? 'border-red-200 text-red-700 hover:bg-red-50' : 'border-green-200 text-green-700 hover:bg-green-50') + '">' +
+                                (available ? 'Sold Out' : 'Restock') +
+                            '</button>' +
+
+                            '<button type="button" onclick="editProduct(\'' + safeId + '\')" class="px-3 py-2 rounded-lg text-xs font-semibold bg-cream-dark text-forest hover:bg-gold/30 transition-colors">' +
+                                '<i class="fa-solid fa-pen mr-1"></i> Edit' +
+                            '</button>' +
+
+                            '<button type="button" onclick="requestDeleteProduct(\'' + safeId + '\')" class="px-3 py-2 rounded-lg text-xs font-semibold bg-red-600 text-white hover:bg-red-700 transition-colors" aria-label="Delete product">' +
+                                '<i class="fa-solid fa-trash"></i>' +
+                            '</button>' +
+                        '</div>' +
+                    '</div>'
+                );
+            }).join('');
+        }
+
+        function adjustProductStock(id, delta) {
+            const p = getProductById(id);
+            if (!p) return;
+            const next = Math.max(0, p.stock + delta);
+            p.stock = next;
+            p.inStock = next > 0;
+            syncCartWithStock();
+            renderStorefrontProducts();
+            renderAdminProducts();
+            renderCart();
+            persistProduct(p);
+            showToast(p.name + ' stock: ' + next + (next === 0 ? ' (Sold Out)' : ''));
+        }
+
+        function toggleSoldOut(id) {
+            const p = getProductById(id);
+            if (!p) return;
+            if (p.stock > 0) {
+                p.stock = 0;
+                p.inStock = false;
+                showToast(p.name + ' marked as Sold Out');
+            } else {
+                p.stock = 10;
+                p.inStock = true;
+                showToast(p.name + ' restocked to 10');
+            }
+            syncCartWithStock();
+            renderStorefrontProducts();
+            renderAdminProducts();
+            renderCart();
+            persistProduct(p);
+        }
+
+        function openAddProductForm() {
+            resetProductForm();
+            switchAdminTab('add');
+        }
+
+        function resetProductForm() {
+            document.getElementById('product-form-title').textContent = 'Add New Product';
+            document.getElementById('admin-product-form').reset();
+            document.getElementById('prod-id').value = '';
+            uploadedImageDataUrl = '';
+            document.getElementById('prod-image-preview-wrap').classList.add('hidden');
+        }
+
+        function handleImageUpload(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (evt) {
+                uploadedImageDataUrl = evt.target.result;
+                document.getElementById('prod-image-preview').src = uploadedImageDataUrl;
+                document.getElementById('prod-image-preview-wrap').classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function editProduct(id) {
+            const p = getProductById(id);
+            if (!p) return;
+            document.getElementById('product-form-title').textContent = 'Edit Product';
+            document.getElementById('prod-id').value = p.id;
+            document.getElementById('prod-name').value = p.name;
+            document.getElementById('prod-unit').value = p.unit;
+            document.getElementById('prod-price').value = p.price;
+            document.getElementById('prod-stock-qty').value = p.stock;
+            document.getElementById('prod-category').value = p.category;
+            document.getElementById('prod-desc').value = p.description;
+            document.getElementById('prod-image-url').value = (p.image && !p.image.startsWith('data:')) ? p.image : '';
+            uploadedImageDataUrl = (p.image && p.image.startsWith('data:')) ? p.image : '';
+            if (p.image) {
+                document.getElementById('prod-image-preview').src = p.image;
+                document.getElementById('prod-image-preview-wrap').classList.remove('hidden');
+            } else {
+                document.getElementById('prod-image-preview-wrap').classList.add('hidden');
+            }
+            switchAdminTab('add');
+        }
+
+        function saveProductFromForm(e) {
+            e.preventDefault();
+            const existingId = document.getElementById('prod-id').value.trim();
+            const imageUrlInput = document.getElementById('prod-image-url').value.trim();
+            const finalImage = uploadedImageDataUrl || imageUrlInput;
+            const stockQty = Math.max(0, parseInt(document.getElementById('prod-stock-qty').value, 10) || 0);
+
+            const productData = {
+                id: existingId || ('prod_' + Date.now()),
+                name: document.getElementById('prod-name').value.trim(),
+                unit: document.getElementById('prod-unit').value.trim(),
+                price: Math.max(1, Number(document.getElementById('prod-price').value) || 1),
+                stock: stockQty,
+                inStock: stockQty > 0,
+                category: document.getElementById('prod-category').value,
+                description: document.getElementById('prod-desc').value.trim(),
+                image: finalImage
+            };
+
+            if (existingId) {
+                const idx = productsList.findIndex(function (p) { return p.id === existingId; });
+                if (idx !== -1) {
+                    if (!finalImage) productData.image = productsList[idx].image;
+                    productsList[idx] = productData;
+                }
+                showToast('Product updated!');
+            } else {
+                productsList.push(productData);
+                showToast('New product added!');
+            }
+
+            syncCartWithStock();
+            renderStorefrontProducts();
+            renderAdminProducts();
+            renderCart();
+            persistProduct(productData);
+            resetProductForm();
+            switchAdminTab('products');
+        }
+
+        function requestDeleteProduct(id) {
+            const p = getProductById(id);
+            if (!p) return;
+            pendingDeleteId = id;
+            document.getElementById('confirm-delete-text').textContent = '"' + p.name + '" will be permanently removed from your catalog.';
+            const modal = document.getElementById('confirm-delete-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function cancelDeleteProduct() {
+            pendingDeleteId = null;
+            const modal = document.getElementById('confirm-delete-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmDeleteProduct() {
+            if (!pendingDeleteId) return;
+            const idToDelete = pendingDeleteId;
+            productsList = productsList.filter(function (p) { return p.id !== idToDelete; });
+            delete cart[idToDelete];
+            pendingDeleteId = null;
+            cancelDeleteProduct();
+            syncCartWithStock();
+            renderStorefrontProducts();
+            renderAdminProducts();
+            renderCart();
+            removeProductFromFirestore(idToDelete);
+            showToast('Product deleted');
+        }
+
+        function populateSettingsForm() {
+            document.getElementById('set-wa-number').value = shopSettings.waNumber;
+            document.getElementById('set-group-link').value = shopSettings.groupLink;
+            document.getElementById('set-hours-mt').value = shopSettings.hoursMonTue;
+            document.getElementById('set-hours-ws').value = shopSettings.hoursWedSun;
+            document.getElementById('set-new-password').value = '';
+        }
+
+        function saveShopSettings(e) {
+            e.preventDefault();
+            shopSettings.waNumber = document.getElementById('set-wa-number').value.trim();
+            shopSettings.groupLink = document.getElementById('set-group-link').value.trim();
+            shopSettings.hoursMonTue = document.getElementById('set-hours-mt').value.trim();
+            shopSettings.hoursWedSun = document.getElementById('set-hours-ws').value.trim();
+
+            const newPass = document.getElementById('set-new-password').value.trim();
+            if (newPass) {
+                shopSettings.adminPass = newPass;
+            }
+
+            persistSettings(shopSettings);
+            applySettingsToStorefront();
+            renderStorefrontProducts();
+            document.getElementById('set-new-password').value = '';
+            showToast('Settings saved & synced!');
+        }
+
+        // ---------- EXPOSE FUNCTIONS TO GLOBAL SCOPE FOR INLINE HANDLERS ----------
+        window.toggleMobileMenu = toggleMobileMenu;
+        window.toggleCart = toggleCart;
+        window.changeCardQty = changeCardQty;
+        window.setCardQtyDirect = setCardQtyDirect;
+        window.addToBasket = addToBasket;
+        window.updateCartQty = updateCartQty;
+        window.checkoutViaWhatsApp = checkoutViaWhatsApp;
+        window.openAdminModal = openAdminModal;
+        window.closeAdminLogin = closeAdminLogin;
+        window.handleAdminLogin = handleAdminLogin;
+        window.closeAdminDashboard = closeAdminDashboard;
+        window.logoutAdmin = logoutAdmin;
+        window.switchAdminTab = switchAdminTab;
+        window.openAddProductForm = openAddProductForm;
+        window.resetProductForm = resetProductForm;
+        window.handleImageUpload = handleImageUpload;
+        window.editProduct = editProduct;
+        window.saveProductFromForm = saveProductFromForm;
+        window.adjustProductStock = adjustProductStock;
+        window.toggleSoldOut = toggleSoldOut;
+        window.requestDeleteProduct = requestDeleteProduct;
+        window.cancelDeleteProduct = cancelDeleteProduct;
+        window.confirmDeleteProduct = confirmDeleteProduct;
+        window.saveShopSettings = saveShopSettings;
+
+        // ---------- INITIALIZE ----------
+        document.getElementById('year').textContent = new Date().getFullYear();
+        applySettingsToStorefront();
+        renderStorefrontProducts();
+        updateCartBadge();
+        initFirebase();
+    </script>
+</body>
+</html>
